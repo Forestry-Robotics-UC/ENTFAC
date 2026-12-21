@@ -1,0 +1,9 @@
+# Release CLI dependencies.
+PyYAML>=6.0,<7
+tqdm>=4.66,<5
+
+# Tutorial dependency for anonymous S3 access.
+boto3>=1.34,<2
+
+# Test dependency for local release-tool verification.
+pytest>=8,<9

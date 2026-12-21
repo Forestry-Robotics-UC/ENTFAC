@@ -1,0 +1,22 @@
+ENTFAC Dataset License
+
+Copyright (c) ENTFAC dataset contributors.
+
+The ENTFAC dataset is licensed under the Creative Commons Attribution 4.0
+International license (CC BY 4.0).
+
+You are free to share and adapt the material for any purpose, including
+commercial purposes, provided that you give appropriate credit, provide a link
+to the license, and indicate whether changes were made.
+
+License deed and legal code:
+https://creativecommons.org/licenses/by/4.0/
+
+Suggested attribution:
+"ENTFAC: A Comprehensive Multi-sensor Dataset for Perception Systems in Forest
+Environments," Forestry Robotics at the University of Coimbra / Institute of
+Systems and Robotics, CC BY 4.0.
+
+The software in this repository is provided separately under the terms stated
+in its source files or repository metadata. The CC BY 4.0 grant above applies
+to the published dataset content.

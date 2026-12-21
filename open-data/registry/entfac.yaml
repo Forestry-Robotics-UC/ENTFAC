@@ -1,0 +1,33 @@
+# Draft Registry of Open Data entry; replace the bucket placeholder after AWS linkage.
+Name: "ENTFAC: A Comprehensive Multi-sensor Dataset for Perception Systems in Forest Environments"
+Description: "ENTFAC (Exploratory NavigaTion in Forest for Autonomous Control) is a calibrated multi-sensor ROS 1 dataset for robotic perception in forest environments. It contains raw LiDAR, IMU, stereo RGB, multispectral camera, and GNSS recordings collected across natural sites, plus successful calibration inputs/results and collection protocols."
+Documentation: https://github.com/Forestry-Robotics-UC/ENTFAC
+Contact: "Technical support: https://github.com/Forestry-Robotics-UC/ENTFAC/issues; administrative contact: duda.andrada@isr.uc.pt"
+ManagedBy: "[Forestry Robotics at the University of Coimbra / Institute of Systems and Robotics](https://www.isr.uc.pt/)"
+UpdateFrequency: "Irregular additions, published as new immutable release prefixes."
+Tags:
+  - earth observation
+  - geospatial
+  - natural resource
+  - sustainability
+License: "[Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)"
+Citation: "Andrada ME, Cristovao MP, Yandun F, Kantor G, Peixoto P, Portugal D. ENTFAC: A Comprehensive Multi-sensor Dataset for Perception Systems in Forest Environments. https://doi.org/10.1007/978-3-032-15812-3_4"
+RegistryEntryAdded: "2026-08-13"
+RegistryEntryLastModified: "2026-08-13"
+Resources:
+  - Description: "Immutable v1 raw ROS 1 sensor recordings, successful calibration artifacts, collection metadata, and SHA-256 manifests."
+    ARN: arn:aws:s3:::AWS_ASSIGNED_ENTFAC_BUCKET
+    Region: us-west-2
+    Type: S3 Bucket
+DataAtWork:
+  Tutorials:
+    - Title: "Get To Know A Dataset - ENTFAC"
+      URL: https://github.com/Forestry-Robotics-UC/ENTFAC/blob/main/open-data/get-to-know-a-dataset.ipynb
+      NotebookURL: https://github.com/Forestry-Robotics-UC/ENTFAC/blob/main/open-data/get-to-know-a-dataset.ipynb
+      AuthorName: "Forestry Robotics at the University of Coimbra"
+      AuthorURL: https://github.com/Forestry-Robotics-UC
+  Publications:
+    - Title: "ENTFAC: A Comprehensive Multi-sensor Dataset for Perception Systems in Forest Environments"
+      URL: https://doi.org/10.1007/978-3-032-15812-3_4
+      AuthorName: "Andrada ME, Cristovao MP, Yandun F, Kantor G, Peixoto P, Portugal D"
+      AuthorURL: https://github.com/Forestry-Robotics-UC/ENTFAC

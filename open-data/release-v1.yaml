@@ -1,0 +1,111 @@
+# Immutable public release identifier used in every S3 object key.
+release_id: v1
+
+# Repository-relative root containing the source dataset; source files stay read-only.
+source_root: ..
+
+# AWS region requested by the handbook for geospatial datasets.
+aws_region: us-west-2
+
+# Bucket is intentionally unset until AWS confirms account linkage and the final name.
+bucket_name: ""
+
+# Public dataset identity used by documentation and generated metadata.
+dataset:
+  # Full public-facing title used by the Registry of Open Data.
+  name: "ENTFAC: A Comprehensive Multi-sensor Dataset for Perception Systems in Forest Environments"
+  # Permissive data license selected for the public release.
+  license: CC-BY-4.0
+  # Organization responsible for maintaining the public objects.
+  managed_by: "Forestry Robotics at the University of Coimbra / Institute of Systems and Robotics"
+  # Public technical support channel for reproducible dataset issues.
+  issues_url: https://github.com/Forestry-Robotics-UC/ENTFAC/issues
+  # Public administrative contact for licensing and program questions.
+  contact_email: duda.andrada@isr.uc.pt
+  # Registry language for irregular additions through immutable releases.
+  update_frequency: "Irregular additions, published as new immutable release prefixes."
+
+# Normalized public slugs for the source repository's site directory names.
+site_aliases:
+  site_CIC: cic
+  site_CMUCampus: cmu-campus
+  site_FlagstaffHill: flagstaff-hill
+  site_FrickPark: frick-park
+  site_Gascola: gascola
+
+# Source patterns that are never eligible for the public payload manifest.
+exclude_patterns:
+  - "*.dvc"
+  - "*.tmp"
+  - "*.tmp.dvc"
+  - "*/raw/processed_*.bag"
+  - "data/site_CMUCampus/2024_04_16/collect_01/raw/orin_data_1969-12-31-19-07-10_0.bag"
+  - "data/calibration_files/2024_08/kalibr_cameras_calibration/2024_08_11/kalibr_cameras_calibration.bag"
+  - "data/calibration_files/2024_08/kalibr_imu_camera/2024_08_14/orin_data_2024-08-14-14-37-22.bag"
+  - "data/calibration_files/2024_08/imu_calibration/processed_imu_calibration_2024-08-08-21-06-21.bag"
+  - "*/processed/*"
+  - "*/Faro/*"
+  - "*/FARO*/*"
+  - "*/Farogascola/*"
+  - "*/2024_08_10(failed)/*"
+  - "*/Backup/*"
+  - "*/__pycache__/*"
+  - "*/export.log"
+  - "*/urdf.zip"
+  - "*/urdfwgps.zip"
+
+# Collection protocol files are published as individual documentation objects.
+collection_protocol_root: data/dataset_collection_protocol
+
+# Explicit allowlist of successful calibration runs and their stable public IDs.
+calibrations:
+  # IMU Allan-variance inputs and successful result artifacts.
+  - calibration_id: imu-allan-2024-08
+    type: imu
+    source: data/calibration_files/2024_08/imu_calibration
+  # Successful LiDAR-IMU initialization collected on 2024-08-11.
+  - calibration_id: imu-lidar-init-2024-08-11
+    type: imu-lidar
+    source: data/calibration_files/2024_08/imu_lidar_calibration/Lidar_Init/2024_08_11
+  # Successful LiDAR-IMU initialization collected on 2024-08-14.
+  - calibration_id: imu-lidar-init-2024-08-14
+    type: imu-lidar
+    source: data/calibration_files/2024_08/imu_lidar_calibration/Lidar_Init/2024_08_14
+  # Successful ground-planar LiDAR-IMU calibration collected on 2024-08-10.
+  - calibration_id: imu-lidar-ground-2024-08-10
+    type: imu-lidar
+    source: data/calibration_files/2024_08/imu_lidar_calibration/ground_planar_imu_lidar/2024_08_10
+  # Successful ground-planar LiDAR-IMU calibration collected on 2024-08-14.
+  - calibration_id: imu-lidar-ground-2024-08-14
+    type: imu-lidar
+    source: data/calibration_files/2024_08/imu_lidar_calibration/ground_planar_imu_lidar/2024_08_14
+  # Successful stereo-camera calibration collected on 2024-08-11.
+  - calibration_id: camera-2024-08-11
+    type: camera
+    source: data/calibration_files/2024_08/kalibr_cameras_calibration/2024_08_11
+  # Successful multi-camera calibration collected on 2024-08-14.
+  - calibration_id: camera-2024-08-14
+    type: camera
+    source: data/calibration_files/2024_08/kalibr_cameras_calibration/2024_08_14
+  # Successful camera-IMU calibration collected on 2024-08-12.
+  - calibration_id: imu-camera-2024-08-12
+    type: imu-camera
+    source: data/calibration_files/2024_08/kalibr_imu_camera/2024_08_12
+  # Successful camera-IMU calibration collected on 2024-08-14.
+  - calibration_id: imu-camera-2024-08-14
+    type: imu-camera
+    source: data/calibration_files/2024_08/kalibr_imu_camera/2024_08_14
+
+# Full bag validation reuses the existing FRUC ROS Utils Noetic container.
+rosbag_validation:
+  # Existing FRUC ROS Utils image used with a read-only dataset mount.
+  image: fruc-ros-utils:noetic
+
+# Human approvals required before the upload command can execute.
+gates:
+  # Set true only after AWS confirms the dedicated account is linked for billing.
+  aws_account_linked: false
+  # Set true only after the imagery, GNSS, and licensing review is signed.
+  rights_privacy_approved: false
+  # Set true only after the full manifest and ROS bag validation report is accepted.
+  inventory_validated: false
