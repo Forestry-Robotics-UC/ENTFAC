@@ -54,12 +54,22 @@ Paper: [ENTFAC: A Comprehensive Multi-sensor Dataset for Perception Systems in F
 
 The four benchmark sequences, ordered from easiest to hardest by terrain and vegetation density:
 
-| Sequence | Folder in download | Coordinates | Path (km) | Elevation (m) | FARO GT path (m) | Size (GB) | Duration (s) | RTK FIX (%) |
+| Sequence | Folder (kDrive link) | Coordinates | Path (km) | Elevation (m) | FARO GT path (m) | Size (GB) | Duration (s) | RTK FIX (%) |
 |---|---|---|---|---|---|---|---|---|
-| Flagstaff Hill Park | `site_FlagstaffHill/2024_08_29` | 40.44118° N, 79.94731° W | 0.91 | 25 | 75 | 115 | 891 | 96.7 |
-| Gascola | `site_Gascola/2024_08_23` | 40.45693° N, 79.79013° W | 0.81 | 2 | 95 | 123 | 951 | 100 |
-| Frick Park Route 1 | `site_FrickPark/path_1/2024_08_27` | 40.43047° N, 79.90304° W | 1.01 | 30 | 52 | 155 | 1188 | 70.1 |
-| Frick Park Route 2 | `site_FrickPark/path_2/2024_08_27` | 40.43055° N, 79.90305° W | 1.10 | 50 | 52 | 215 | 1654 | 46.7 |
+| Flagstaff Hill Park | [`site_FlagstaffHill/2024_08_29/collect_01_paper`][seq-flagstaff] | 40.44118° N, 79.94731° W | 0.91 | 25 | 75 | 115 | 891 | 96.7 |
+| Gascola | [`site_Gascola/2024_08_23/collect_04_paper`][seq-gascola] | 40.45693° N, 79.79013° W | 0.81 | 2 | 95 | 123 | 951 | 100 |
+| Frick Park Route 1 | [`site_FrickPark/path_1/2024_08_27/collect_01_paper`][seq-frick1] | 40.43047° N, 79.90304° W | 1.01 | 30 | 52 | 155 | 1188 | 70.1 |
+| Frick Park Route 2 | [`site_FrickPark/path_2/2024_08_27/collect_01_paper`][seq-frick2] | 40.43055° N, 79.90305° W | 1.10 | 50 | 52 | 215 | 1654 | 46.7 |
+
+[seq-flagstaff]: https://kdrive.infomaniak.com/app/share/4167329/9bd21aa8-7f0e-4d90-92c5-021a41edc411/files/1296
+[seq-gascola]: https://kdrive.infomaniak.com/app/share/4167329/9bd21aa8-7f0e-4d90-92c5-021a41edc411/files/801
+[seq-frick1]: https://kdrive.infomaniak.com/app/share/4167329/9bd21aa8-7f0e-4d90-92c5-021a41edc411/files/947
+[seq-frick2]: https://kdrive.infomaniak.com/app/share/4167329/9bd21aa8-7f0e-4d90-92c5-021a41edc411/files/1417
+
+The `_paper` suffix marks the collect used in the paper. Size and duration refer to the full
+recording. The Gascola sequence is complete in the download; the raw bags of the other three
+are still being uploaded (currently 44 of 56 for Flagstaff Hill, 53 of 74 for Frick Park
+Route 1 and 25 of 103 for Frick Park Route 2).
 
 - **Flagstaff Hill Park** (in Schenley Park): open lawn, scattered trees, partial canopy.
 - **Gascola:** semi-wooded hillside with mixed hardwoods (oak, maple, tulip tree) and little
@@ -81,11 +91,13 @@ messages are `GBAS_FIX`. No sequence lost GNSS entirely.
 The download also contains sessions recorded with the same payload that the paper does not
 describe:
 
-- Flagstaff Hill: 2024-05-03, 2024-06-04, 2024-07-18, 2024-07-19
-- Frick Park: 2024-05-14
-- Gascola: 2024-08-02
-- CMU Campus: 2024-04-16; 2024-08-29 (with FARO scans)
-- CIC: 2024-07-17
+- [Frick Park][site-frick]: 2024-05-14 collect_01 (91 GB) and collect_02 (383 GB)
+- [Gascola][site-gascola]: 2024-08-23 collect_02 (128 GB, single bag) and collect_03 (120 GB)
+- [CIC][site-cic]: 2024-07-17 collect_01 (21 GB)
+
+[site-frick]: https://kdrive.infomaniak.com/app/share/4167329/9bd21aa8-7f0e-4d90-92c5-021a41edc411/files/205
+[site-gascola]: https://kdrive.infomaniak.com/app/share/4167329/9bd21aa8-7f0e-4d90-92c5-021a41edc411/files/167
+[site-cic]: https://kdrive.infomaniak.com/app/share/4167329/9bd21aa8-7f0e-4d90-92c5-021a41edc411/files/183
 
 ## Data Layout
 
@@ -100,12 +112,20 @@ data/
 │   ├── CADs/                         # payload URDF and meshes
 │   └── Dataset collection.ods        # collection log
 └── site_<Name>/[path_<N>/]<YYYY_MM_DD>/
-    ├── collect_<NN>/
+    ├── collect_<NN>[_paper]/         # _paper: the collect used in the paper
     │   ├── raw/                      # raw rosbags (orin_data_*.bag, split into ~16 s files)
     │   │                             # and parameters_orin_data.yaml (ROS parameters at record time)
     │   └── processed/                # processed rosbags, where available
     └── Faro/                         # FARO Focus scans, unstitched (Gascola: FARO_gascola/, Farogascola/)
 ```
+
+Quick links: [calibration files][dl-calib], [route files (GPX/KML)][dl-routes],
+[RTK quality logs][dl-rtk], [collection protocol][dl-protocol].
+
+[dl-calib]: https://kdrive.infomaniak.com/app/share/4167329/9bd21aa8-7f0e-4d90-92c5-021a41edc411/files/160
+[dl-routes]: https://kdrive.infomaniak.com/app/share/4167329/9bd21aa8-7f0e-4d90-92c5-021a41edc411/files/976
+[dl-rtk]: https://kdrive.infomaniak.com/app/share/4167329/9bd21aa8-7f0e-4d90-92c5-021a41edc411/files/899
+[dl-protocol]: https://kdrive.infomaniak.com/app/share/4167329/9bd21aa8-7f0e-4d90-92c5-021a41edc411/files/150
 
 - **Raw** bags keep the unmodified sensor output.
 - **Processed** bags add camera post-processing: feature-based digital stabilization,
