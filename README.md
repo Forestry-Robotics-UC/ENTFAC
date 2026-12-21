@@ -12,7 +12,20 @@ ground truth.
 
 Paper: [ENTFAC: A Comprehensive Multi-sensor Dataset for Perception Systems in Forest Environments](https://doi.org/10.1007/978-3-032-15812-3_4)
 
+<p align="center">
+  <img src="images/sample_images.png" width="100%" alt="RGB and multispectral sample images from the four sequences">
+  <br>
+  <em>RGB and multispectral samples, top to bottom: Flagstaff Hill, Gascola, Frick Park Route 1,
+  Frick Park Route 2.</em>
+</p>
+
 ## Sensor Payload
+
+<p align="center">
+  <img src="images/sensor_payload.png" width="420" alt="CAD model of the sensor payload and the payload on a handheld stabilizer">
+  <br>
+  <em>Top: CAD model of the payload. Bottom: the payload on a handheld stabilizer.</em>
+</p>
 
 | Sensor | Model | Field of view | Resolution | Rate |
 |---|---|---|---|---|
@@ -31,9 +44,17 @@ Paper: [ENTFAC: A Comprehensive Multi-sensor Dataset for Perception Systems in F
 
 ## Sequences
 
+<p align="center">
+  <img src="images/routes.png" width="100%" alt="Collection routes at Flagstaff Hill, Gascola and Frick Park">
+  <br>
+  <em>Collection routes, ordered by terrain complexity and vegetation density. Blue: full
+  payload trajectory (loop closure). Red: FARO Focus ground-truth segment. Imagery: Google
+  Earth.</em>
+</p>
+
 The four benchmark sequences, ordered from easiest to hardest by terrain and vegetation density:
 
-| Sequence | Folder | Coordinates | Path (km) | Elevation (m) | FARO GT path (m) | Size (GB) | Duration (s) | RTK FIX (%) |
+| Sequence | Folder in download | Coordinates | Path (km) | Elevation (m) | FARO GT path (m) | Size (GB) | Duration (s) | RTK FIX (%) |
 |---|---|---|---|---|---|---|---|---|
 | Flagstaff Hill Park | `site_FlagstaffHill/2024_08_29` | 40.44118° N, 79.94731° W | 0.91 | 25 | 75 | 115 | 891 | 96.7 |
 | Gascola | `site_Gascola/2024_08_23` | 40.45693° N, 79.79013° W | 0.81 | 2 | 95 | 123 | 951 | 100 |
@@ -49,28 +70,41 @@ The four benchmark sequences, ordered from easiest to hardest by terrain and veg
 **RTK FIX (%)** is the share of `NavSatFix` messages with a standard `FIX`. The remaining
 messages are `GBAS_FIX`. No sequence lost GNSS entirely.
 
+<p align="center">
+  <img src="images/sensor_view_frick_route2.png" width="100%" alt="LiDAR point cloud with multispectral and stereo RGB images in Frick Park Route 2">
+  <br>
+  <em>Synchronized LiDAR, multispectral (MAPIR) and stereo RGB (AVT) data in Frick Park Route 2.</em>
+</p>
+
 ### Additional Recordings
 
-The repository also contains sessions recorded with the same payload that the paper does not
+The download also contains sessions recorded with the same payload that the paper does not
 describe:
 
 - Flagstaff Hill: 2024-05-03, 2024-06-04, 2024-07-18, 2024-07-19
 - Frick Park: 2024-05-14
 - Gascola: 2024-08-02
-- CMU Campus: 2024-08-29 (with FARO scans)
+- CMU Campus: 2024-04-16; 2024-08-29 (with FARO scans)
 - CIC: 2024-07-17
 
 ## Data Layout
 
+The [kDrive download](#download) is organized by site and date:
+
 ```
 data/
 ├── calibration_files/2024_08/        # sensor calibration (see below)
+├── dataset_collection_protocol/
+│   ├── gpx_kml_paths/                # GPX and Google Earth KML route files per site
+│   ├── rtk_quality/                  # per-sequence GNSS fix and covariance logs (CSV)
+│   ├── CADs/                         # payload URDF and meshes
+│   └── Dataset collection.ods        # collection log
 └── site_<Name>/[path_<N>/]<YYYY_MM_DD>/
     ├── collect_<NN>/
     │   ├── raw/                      # raw rosbags (orin_data_*.bag, split into ~16 s files)
     │   │                             # and parameters_orin_data.yaml (ROS parameters at record time)
     │   └── processed/                # processed rosbags, where available
-    └── Faro/                         # FARO Focus scans, unstitched (Gascola: Faro_Mapping/)
+    └── Faro/                         # FARO Focus scans, unstitched (Gascola: FARO_gascola/, Farogascola/)
 ```
 
 - **Raw** bags keep the unmodified sensor output.
@@ -80,7 +114,7 @@ data/
 
 ## Calibration
 
-`data/calibration_files/2024_08/` contains:
+`calibration_files/2024_08/` in the download contains:
 
 - **Cameras and camera-IMU:** intrinsics, extrinsics and time offsets from
   [Kalibr](https://github.com/ethz-asl/kalibr), plus the AprilGrid target (`apriltag.yaml`).
@@ -99,6 +133,12 @@ data/
 - **Global position:** RTK GNSS (`sensor_msgs/NavSatFix` with covariance) for the whole
   sequence.
 
+<p align="center">
+  <img src="images/faro_frick_segmented.png" width="100%" alt="Segmented FARO Focus scan of a Frick Park trail">
+  <br>
+  <em>Segmented scene of Frick Park from the FARO Focus 3D scanner.</em>
+</p>
+
 ## SLAM Benchmark
 
 Absolute pose error (APE) in meters, computed with [evo](https://github.com/MichaelGrupp/evo):
@@ -108,6 +148,14 @@ Absolute pose error (APE) in meters, computed with [evo](https://github.com/Mich
 | LIO-SAM | 6.08 | **2.21** | 1.26 | 9.32 | 4.24 | 1.65 |
 | Point-LIO | 6.63 | 3.43 | 1.24 | 5.34 | **2.52** | 0.98 |
 | VINS-Mono | 17.63 | 6.01 | 2.82 | 13.69 | 5.93 | 2.84 |
+
+<p align="center">
+  <img src="images/pointlio_flagstaff.png" width="49%" alt="Point-LIO point cloud map of Flagstaff Hill">
+  <img src="images/pointlio_frick_route1.png" width="49%" alt="Point-LIO point cloud map of Frick Park Route 1">
+  <br>
+  <em>Point-LIO maps of Flagstaff Hill (left) and Frick Park Route 1 (right), colored by LiDAR
+  intensity. Cyan: estimated payload trajectory.</em>
+</p>
 
 The SLAM maps from the paper are not included in the release.
 
